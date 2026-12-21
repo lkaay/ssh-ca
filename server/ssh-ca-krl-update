@@ -18,12 +18,14 @@ fi
 ssh-keygen -Q -f "$TMP" "$PRUEF" >/dev/null 2>&1
 rc=$?
 if [ "$rc" -ne 0 ] && [ "$rc" -ne 1 ]; then
-    logger -t ssh-ca "Abgerufene Datei ist keine gültige Sperrliste (rc=$rc), alte bleibt"
+    logger -t ssh-ca "Abgerufene Datei ist keine gueltige Sperrliste (rc=$rc), alte bleibt"
     exit 1
 fi
 
 if ! cmp -s "$TMP" "$ZIEL"; then
     install -m 644 -o root -g root "$TMP" "$ZIEL.neu" && mv -f "$ZIEL.neu" "$ZIEL"
     logger -t ssh-ca "Sperrliste aktualisiert"
+else
+    logger -t ssh-ca "Sperrliste unveraendert"
 fi
 exit 0
